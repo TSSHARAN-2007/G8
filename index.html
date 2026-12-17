@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090909"><meta name="description" content="G8 GATE PYQ practice.">
+  <link rel="icon" type="image/svg+xml" href="assets/g8-mark.svg"><link rel="apple-touch-icon" href="assets/g8-mark.svg"><link rel="manifest" href="manifest.webmanifest">
+  <title>G8 — GATE practice</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home"><img src="assets/g8-mark.svg" alt="G8"><span>G8<span class="brand-dot">.</span></span></a>
+      <div class="nav-label">YOUR SPACE</div>
+      <nav><button class="nav-item active" data-view="home"><span>⌂</span> Home</button><button class="nav-item" data-view="practice"><span>◉</span> Practice</button><button class="nav-item" data-view="progress"><span>↗</span> Progress</button></nav>
+      <div class="sidebar-bottom"><div class="streak-card"><div class="streak-icon">/</div><div><strong id="streak-count">0 day streak</strong><small>Little by little adds up.</small></div></div><button class="auth-text-button" id="change-pin-button" type="button" hidden>Change device PIN</button><button class="profile" id="profile-button"><span class="avatar">S</span><span><b id="profile-name">Study mode</b><small>On this device</small></span><span class="more">•••</span></button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="mobile-brand"><img src="assets/g8-mark.svg" alt=""><b>G8<span class="brand-dot">.</span></b></div><div class="crumb">GATE PYQs <span>/</span> <b id="crumb-current">Overview</b></div><div class="top-actions"><span class="today" id="today-label"></span><button class="icon-button" id="install-button" title="Install app" hidden>↓</button></div></header>
+      <section id="home-view" class="view">
+        <div class="welcome-row"><div><div class="eyebrow"><span class="live-dot"></span> YOUR STUDY SPACE</div><h1 id="welcome-note">WELCOME TO G8</h1><p>Real GATE PYQs. One question at a time.</p></div><div class="hero-mark"><img src="assets/g8-mark.svg" alt="G8"></div></div>
+        <div class="stats-grid"><article class="stat-card"><div class="stat-top"><span>QUESTIONS DONE</span><span class="stat-glyph">↗</span></div><strong id="stat-answered">0</strong><small>One question at a time</small></article><article class="stat-card"><div class="stat-top"><span>ACCURACY</span><span class="stat-glyph">◎</span></div><strong id="stat-accuracy">—<em>%</em></strong><small>Checked answers only</small></article><article class="stat-card accent-card"><div class="stat-top"><span>THIS WEEK</span><span class="stat-glyph">/</span></div><strong id="stat-week">0 <em>Q</em></strong><small>Keep your rhythm going</small></article></div>
+        <div class="section-heading"><div><div class="eyebrow">PICK UP THE PACE</div><h2>Ready when you are</h2></div><button class="text-button" data-go="practice">Browse all questions <span>→</span></button></div>
+        <div class="study-card"><div class="study-copy"><span class="pill">GATE · COMPUTER SCIENCE</span><h3>Your next question<br>is waiting.</h3><p>Choose a subject, settle in, and build your streak.</p><button class="primary-button" data-go="practice">Start practising <span>→</span></button></div><div class="orbit-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core"><img src="assets/g8-mark.svg" alt=""></div><span class="orbit-star star-a">/</span><span class="orbit-star star-b">/</span></div></div>
+        <div class="section-heading compact"><div><div class="eyebrow">CHOOSE YOUR PAPER</div><h2>Your subjects</h2></div><span class="muted" id="bank-count">0 questions ready</span></div><div class="subject-grid discipline-grid"><button class="subject-tile discipline-choice" data-discipline="CS"><span class="subject-icon">⌘</span><strong>Computer Science</strong><small>GATE CS PYQs</small></button><button class="subject-tile discipline-choice" data-discipline="ME"><span class="subject-icon">⚙</span><strong>Mechanical Engineering</strong><small>GATE ME PYQs</small></button></div>
+        <div class="section-heading compact"><div><div class="eyebrow">TOPICS</div><h2 id="discipline-title">Computer Science</h2></div></div><div class="subject-grid" id="subject-grid"></div>
+        <div class="setup-note" id="setup-note"><span class="note-icon">/</span><span><b>Your question deck is ready to be filled.</b><small>Import a question bank when it’s prepared. Your study space and filters are set up.</small></span><button id="import-cta">Import bank <span>↑</span></button></div>
+      </section>
+      <section id="practice-view" class="view" hidden>
+        <div class="page-heading"><div><div class="eyebrow">YOUR QUESTION DECK</div><h1>Practice <span class="gradient">your way.</span></h1><p>Pick a subject and topic. Then take it one question at a time.</p></div><button class="quiet-button" id="import-bank">↑ <span>Import bank</span></button></div>
+        <div class="filter-bar"><label><span>SUBJECT</span><select id="subject-filter"><option value="all">All subjects</option></select></label><label><span>TOPIC</span><select id="topic-filter"><option value="all">All topics</option></select></label><label><span>YEAR</span><select id="year-filter"><option value="all">All years</option></select></label><button class="clear-button" id="clear-filters">Clear filters</button></div>
+        <div class="quiz-layout"><article class="question-card" id="question-card"><div class="empty-state"><div class="empty-icon">/</div><div class="eyebrow">A FRESH START</div><h2>Your deck is waiting.</h2><p>Once your question bank is imported, your filtered GATE questions will show up here.</p><button class="primary-button" id="empty-import">Import question bank <span>↑</span></button></div></article><aside class="session-card"><div class="eyebrow">YOUR SESSION</div><div class="session-number"><strong id="session-current">—</strong><span> / </span><span id="session-total">0</span></div><div class="progress-track"><i id="session-progress"></i></div><p>Answer at your own pace.<br>Your progress saves on this device.</p><div class="session-rule"></div><div class="session-tip"><span>/</span><span><b>Make it stick</b><small>Try recalling the idea before you check.</small></span></div></aside></div>
+      </section>
+      <section id="progress-view" class="view" hidden><div class="page-heading"><div><div class="eyebrow">YOUR JOURNEY</div><h1>Look how far <span class="gradient">you’ve come.</span></h1><p>Every checked answer is a little bit of progress.</p></div></div><div class="progress-overview"><div><span>QUESTIONS CHECKED</span><strong id="progress-answered">0</strong></div><div><span>CORRECT</span><strong id="progress-correct">0</strong></div><div><span>ACCURACY</span><strong id="progress-accuracy">—%</strong></div></div><div class="section-heading compact"><div><div class="eyebrow">BY SUBJECT</div><h2>Your activity</h2></div></div><div id="subject-progress" class="progress-list"></div><button class="quiet-button reset-button" id="reset-progress">Reset this device’s progress</button></section>
+      <footer class="footer"><span>Made for the long game <b>/</b></span><span>G8 · GATE PYQs</span></footer>
+    </main>
+  </div>
+  <input type="file" id="bank-file" accept=".json,application/json" hidden>
+  <dialog id="login-dialog" class="auth-dialog"><div class="login-card">
+    <img src="assets/g8-mark.svg" alt="G8"><div class="eyebrow">YOUR PRIVATE STUDY SPACE</div>
+    <h2 id="auth-title">Welcome back.</h2><p id="auth-description">Sign in with the password you set for your approved Gmail.</p>
+    <div class="auth-switch" id="auth-switch" role="tablist" aria-label="Account access">
+      <button class="auth-tab active" id="signin-tab" type="button" role="tab" aria-selected="true" data-auth-mode="signin">Sign in</button>
+      <button class="auth-tab" id="signup-tab" type="button" role="tab" aria-selected="false" data-auth-mode="signup">Create account</button>
+      <span class="auth-switch-glider" aria-hidden="true"></span>
+    </div>
+    <section class="auth-panel active" id="signin-panel" role="tabpanel" aria-labelledby="signin-tab">
+      <form id="login-form"><label for="email-input">GMAIL ADDRESS</label><input id="email-input" type="email" autocomplete="username" placeholder="name@gmail.com" required><label for="password-input">PASSWORD</label><input id="password-input" type="password" autocomplete="current-password" required><button class="primary-button" id="sign-in-button" type="submit">Enter G8 <span>→</span></button></form>
+    </section>
+    <section class="auth-panel" id="signup-panel" role="tabpanel" aria-labelledby="signup-tab" hidden>
+      <form id="signup-form"><label for="signup-email">APPROVED GMAIL ADDRESS</label><input id="signup-email" type="email" autocomplete="email" placeholder="name@gmail.com" required><label for="signup-password">ACCOUNT PASSWORD</label><input id="signup-password" type="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" required><label for="signup-password-confirm">CONFIRM ACCOUNT PASSWORD</label><input id="signup-password-confirm" type="password" autocomplete="new-password" minlength="6" placeholder="Type it again" required><small class="auth-hint">Your Gmail and account password verify your account once. After that, use a 4-digit PIN on this device.</small><button class="primary-button" id="create-account-button" type="submit">Create account <span>→</span></button></form>
+    </section>
+    <section class="auth-panel" id="verify-panel" role="tabpanel" aria-labelledby="signup-tab" hidden>
+      <div class="verify-email-note">A verification link is on its way to <b id="verify-email-label"></b>. Open it to activate your account. You can then sign in here with the password you just created.</div><button class="primary-button" id="resend-code" type="button">Resend verification email <span>✉</span></button><button class="auth-text-button" id="back-to-signup" type="button">Back to sign in</button>
+    </section>
+    <section class="auth-panel" id="pin-panel" hidden>
+      <div class="verify-email-note" id="pin-description"></div>
+      <form id="pin-form"><div id="current-pin-row" hidden><label for="current-pin-input">CURRENT DEVICE PIN</label><input id="current-pin-input" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="off" placeholder="••••"></div><label id="pin-label" for="pin-input">4-DIGIT DEVICE PIN</label><input id="pin-input" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="off" placeholder="Choose four digits" required><div id="pin-confirm-row"><label for="pin-confirm-input">CONFIRM DEVICE PIN</label><input id="pin-confirm-input" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="off" placeholder="Repeat four digits" required></div><button class="primary-button" id="pin-submit-button" type="submit">Unlock G8 <span>→</span></button></form>
+      <button class="auth-text-button" id="pin-use-password" type="button">Use Gmail and account password</button>
+    </section>
+    <small class="auth-message" id="login-message" aria-live="polite">Only the three approved G8 accounts can join.</small>
+  </div></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script><script src="supabase-config.js"></script><script src="app.js"></script>
+</body></html>
