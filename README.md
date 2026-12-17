@@ -6,6 +6,7 @@ Mobile-first installable practice app for Computer Science and Mechanical Engine
 
 - Dark G8 interface, filters, question practice, and progress tracking
 - Animated sign-in and account creation flow; approved Gmail addresses are verified, and accounts use an exact 6-digit numeric password
+- Verified users stay signed in on their device; sign-in is needed again after signing out or switching devices
 - Supabase database trigger enforces the three approved email accounts at account creation
 - Supabase schema migrations and the `check-answer` Edge Function source
 - Supabase browser configuration containing only the publishable client key

@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const subjectsByDiscipline={CS:['Engineering Mathematics','Digital Logic','Computer Organization & Architecture','Programming & Data Structures','Algorithms','Theory of Computation','Compiler Design','Operating Systems','Databases','Computer Networks'],ME:['Engineering Mathematics','Engineering Mechanics','Strength of Materials','Thermodynamics','Fluid Mechanics','Heat Transfer','Manufacturing Engineering','Machine Design','Theory of Machines','Industrial Engineering']};let subjects=subjectsByDiscipline.CS,activeDiscipline='CS';
 const icons=['∑','⌘','▦','⌁','⟡','◉','⌬','⚙','▤','↗'];
 const cfg=window.G8_CONFIG||{};
-const db=window.supabase?.createClient(cfg.supabaseUrl,cfg.supabaseKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:true}});
+const db=window.supabase?.createClient(cfg.supabaseUrl,cfg.supabaseKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 let bank=[],progress={},questions=[],index=0,selected=null,checked=false,checkedResult=null,user=null,installPrompt,gateSession=null,gateApproval=null,gateMode='',gateBusy=false,authBootstrapped=false;
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function dateLabel(){const d=new Date();$('#today-label').textContent=new Intl.DateTimeFormat(undefined,{weekday:'short',month:'short',day:'numeric'}).format(d)}
