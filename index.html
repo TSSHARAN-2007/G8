@@ -37,25 +37,25 @@
   <input type="file" id="bank-file" accept=".json,application/json" hidden>
   <dialog id="login-dialog" class="auth-dialog"><div class="login-card">
     <img src="assets/g8-mark.svg" alt="G8"><div class="eyebrow">YOUR PRIVATE STUDY SPACE</div>
-    <h2 id="auth-title">Welcome back.</h2><p id="auth-description">Sign in with the password you set for your approved Gmail.</p>
+    <h2 id="auth-title">Welcome back.</h2><p id="auth-description">Sign in using a secure link sent to your approved Gmail.</p>
     <div class="auth-switch" id="auth-switch" role="tablist" aria-label="Account access">
       <button class="auth-tab active" id="signin-tab" type="button" role="tab" aria-selected="true" data-auth-mode="signin">Sign in</button>
       <button class="auth-tab" id="signup-tab" type="button" role="tab" aria-selected="false" data-auth-mode="signup">Create account</button>
       <span class="auth-switch-glider" aria-hidden="true"></span>
     </div>
     <section class="auth-panel active" id="signin-panel" role="tabpanel" aria-labelledby="signin-tab">
-      <form id="login-form"><label for="email-input">GMAIL ADDRESS</label><input id="email-input" type="email" autocomplete="username" placeholder="name@gmail.com" required><label for="password-input">PASSWORD</label><input id="password-input" type="password" autocomplete="current-password" required><button class="primary-button" id="sign-in-button" type="submit">Enter G8 <span>→</span></button></form>
+      <form id="login-form"><label for="email-input">GMAIL ADDRESS</label><input id="email-input" type="email" autocomplete="username" placeholder="name@gmail.com" required><button class="primary-button" id="sign-in-button" type="submit">Email me a sign-in link <span>→</span></button></form>
     </section>
     <section class="auth-panel" id="signup-panel" role="tabpanel" aria-labelledby="signup-tab" hidden>
-      <form id="signup-form"><label for="signup-email">APPROVED GMAIL ADDRESS</label><input id="signup-email" type="email" autocomplete="email" placeholder="name@gmail.com" required><label for="signup-password">ACCOUNT PASSWORD</label><input id="signup-password" type="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" required><label for="signup-password-confirm">CONFIRM ACCOUNT PASSWORD</label><input id="signup-password-confirm" type="password" autocomplete="new-password" minlength="6" placeholder="Type it again" required><small class="auth-hint">Your Gmail and account password verify your account once. After that, use a 4-digit PIN on this device.</small><button class="primary-button" id="create-account-button" type="submit">Create account <span>→</span></button></form>
+      <form id="signup-form"><label for="signup-email">APPROVED GMAIL ADDRESS</label><input id="signup-email" type="email" autocomplete="email" placeholder="name@gmail.com" required><small class="auth-hint">We’ll email you a secure sign-in link. After verification, set a 4-digit PIN for this device.</small><button class="primary-button" id="create-account-button" type="submit">Create account <span>→</span></button></form>
     </section>
     <section class="auth-panel" id="verify-panel" role="tabpanel" aria-labelledby="signup-tab" hidden>
-      <div class="verify-email-note">A verification link is on its way to <b id="verify-email-label"></b>. Open it to activate your account. You can then sign in here with the password you just created.</div><button class="primary-button" id="resend-code" type="button">Resend verification email <span>✉</span></button><button class="auth-text-button" id="back-to-signup" type="button">Back to sign in</button>
+      <div class="verify-email-note">A secure sign-in link is on its way to <b id="verify-email-label"></b>. Open it on this device to verify your Gmail and set your 4-digit PIN.</div><button class="primary-button" id="resend-code" type="button">Resend verification email <span>✉</span></button><button class="auth-text-button" id="back-to-signup" type="button">Back to sign in</button>
     </section>
     <section class="auth-panel" id="pin-panel" hidden>
       <div class="verify-email-note" id="pin-description"></div>
       <form id="pin-form"><div id="current-pin-row" hidden><label for="current-pin-input">CURRENT DEVICE PIN</label><input id="current-pin-input" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="off" placeholder="••••"></div><label id="pin-label" for="pin-input">4-DIGIT DEVICE PIN</label><input id="pin-input" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="off" placeholder="Choose four digits" required><div id="pin-confirm-row"><label for="pin-confirm-input">CONFIRM DEVICE PIN</label><input id="pin-confirm-input" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="off" placeholder="Repeat four digits" required></div><button class="primary-button" id="pin-submit-button" type="submit">Unlock G8 <span>→</span></button></form>
-      <button class="auth-text-button" id="pin-use-password" type="button">Use Gmail and account password</button>
+      <button class="auth-text-button" id="pin-use-email-link" type="button">Use Gmail sign-in link instead</button>
     </section>
     <small class="auth-message" id="login-message" aria-live="polite">Only the three approved G8 accounts can join.</small>
   </div></dialog>

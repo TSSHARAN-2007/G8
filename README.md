@@ -5,7 +5,7 @@ Mobile-first installable practice app for Computer Science and Mechanical Engine
 ## Included
 
 - Dark G8 interface, filters, question practice, and progress tracking
-- Animated sign-in and account creation flow; new accounts verify an approved Gmail and use an account password once per device, then unlock with a locally saved 4-digit PIN
+- Animated sign-in and account creation flow; new accounts and sign-ins use verified Gmail links, then unlock on returning visits with a locally saved 4-digit PIN
 - Supabase database trigger enforces the three approved email accounts at account creation
 - Supabase schema migrations and the `check-answer` Edge Function source
 - Supabase browser configuration containing only the publishable client key
@@ -25,4 +25,4 @@ Serve this directory over HTTPS or localhost. The app is static; `index.html` is
 
 ## Security
 
-`supabase-config.js` contains a publishable browser key, protected by Supabase row-level security. Never add a service-role key, database password, or Gemini API key to this project.
+`supabase-config.js` contains a publishable browser key, protected by Supabase row-level security. Never add a service-role key, database credentials, or Gemini API key to this project.
