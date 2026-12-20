@@ -6,7 +6,7 @@ import { runInNewContext } from "node:vm";
 import * as validation from "../supabase/functions/check-answer/validation.mjs";
 import { createGeminiClient, GeminiError } from "../supabase/functions/check-answer/gemini.mjs";
 
-async function setup({ type = "MCQ", key = {answer:1, numeric_tolerance:0}, geminiFailure = false } = {}) {
+async function setup({ type = "MCQ", key = {answer:1, numeric_tolerance:0}, cached = null, geminiFailure = false } = {}) {
   const source = stripTypeScriptTypes(await readFile(new URL("../supabase/functions/check-answer/index.ts", import.meta.url), "utf8"))
     .replace(/^import .*;$/gm, "");
   let handler, saved = null, calls = 0;
@@ -24,6 +24,7 @@ async function setup({ type = "MCQ", key = {answer:1, numeric_tolerance:0}, gemi
     },
     async rpc(name, args) {
       if(name === "g8_get_question_answer") return {data:key ? [key] : []};
+      if(name === "g8_ai_cached") return {data:cached};
       if(name === "g8_record_attempt") {
         if(saved?.selected_answer.request_id !== args.p_answer.request_id) {
           saved = {selected_answer:args.p_answer,is_correct:args.p_correct,attempts:(saved?.attempts||0)+1,updated_at:"now"};
@@ -79,4 +80,10 @@ test("text evaluation and missing keys preserve review status", async () => {
   assert.equal(missing.calls(),1);
   const offline = await setup({key:null,geminiFailure:true});
   assert.equal((await offline.send({...submission,selected_answer:0})).body.status,"review");
+  const reviewed = await setup({key:null,cached:{answer:"B. 4",explanation:"Cross-checked reasoning."}});
+  const cachedResult = await reviewed.send({...submission,selected_answer:0});
+  assert.equal(cachedResult.body.status,"review");
+  assert.equal(cachedResult.body.suggested_answer,"B. 4");
+  assert.equal((await reviewed.send({action:"restore",question_id:"q1"})).body.suggested_explanation,"Cross-checked reasoning.");
+  assert.equal(reviewed.calls(),0);
 });

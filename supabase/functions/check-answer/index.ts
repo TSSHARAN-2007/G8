@@ -56,10 +56,13 @@ Deno.serve(async (req: Request) => {
     const { data: keys, error: keyError } = await admin.rpc("g8_get_question_answer", { q_id: question.id });
     if (keyError) return reply({ error: "Could not read the answer key" }, 500);
     const key = keys?.[0];
+    const cached = key ? null : (await admin.rpc("g8_ai_cached", { p_id: question.id })).data;
     const resultFor = (row: typeof prior) => {
       const saved = readProgress(row);
       return {
         ...saved, correct: saved.status === "correct", attempts: row?.attempts,
+        suggested_answer: saved.status === "review" ? cached?.answer || saved.suggested_answer || "" : "",
+        suggested_explanation: saved.status === "review" ? cached?.explanation || saved.suggested_explanation || "" : "",
         updated_at: row?.updated_at,
         display_answer: key ? displayAnswer(question.question_type, key) : "",
         explanation: key?.explanation || "",
@@ -107,7 +110,11 @@ Deno.serve(async (req: Request) => {
     } else if (typeof input.selected_answer !== "string" || !input.selected_answer.trim() || input.selected_answer.length > 2000) {
       return reply({ error: "Enter a valid answer" }, 400);
     }
-    if (!key) {
+    if (!key && cached?.answer) {
+      feedback = "No official answer key is available. This response needs review.";
+      suggestedAnswer = cached.answer;
+      suggestedExplanation = cached.explanation || "";
+    } else if (!key) {
       feedback = "No verified answer key is available. This response needs review.";
       try {
         const suggestion = await gemini(

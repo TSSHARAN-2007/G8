@@ -1,0 +1,4 @@
+[functions.g8-ai-review]
+# The worker authenticates the private, randomly generated x-g8-worker token
+# through a service-role-only RPC before it can call Gemini.
+verify_jwt = false
