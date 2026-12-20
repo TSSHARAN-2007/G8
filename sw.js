@@ -1,5 +1,5 @@
-const CACHE = "g8-shell-v12";
-const FILES = ["./", "./index.html", "./styles.css", "./practice.css", "./app.js", "./practice.js",
+const CACHE = "g8-shell-v13";
+const FILES = ["./", "./index.html", "./styles.css", "./practice.css", "./app.js?v=13", "./practice.js?v=13",
   "./supabase-config.js", "./manifest.webmanifest", "./assets/g8-mark.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));

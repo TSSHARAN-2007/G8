@@ -206,6 +206,33 @@ async function submitAnswer() {
   }
 }
 
+// Render common Markdown formatting without interpreting model output as HTML.
+function renderTutorText(text) {
+  const body = document.createElement("div");
+  const inline = (element, line) => {
+    for (const part of line.split(/(\*\*[^*]+\*\*|`[^`]+`)/g)) {
+      if (part.startsWith("**") && part.endsWith("**")) {
+        const strong = document.createElement("strong"); strong.textContent = part.slice(2, -2); element.append(strong);
+      } else if (part.startsWith("`") && part.endsWith("`")) {
+        const code = document.createElement("code"); code.textContent = part.slice(1, -1); element.append(code);
+      } else element.append(document.createTextNode(part));
+    }
+  };
+  let code = null;
+  for (const line of text.split("\n")) {
+    if (/^\s*```/.test(line)) {
+      if (code) code = null;
+      else { code = document.createElement("pre"); body.append(code); }
+    } else if (code) code.textContent += line + "\n";
+    else if (line.trim() && !/^\s*---+\s*$/.test(line)) {
+      const heading = /^\s*#{1,6}\s+/.test(line);
+      const paragraph = document.createElement(heading ? "h4" : "p");
+      inline(paragraph, line.replace(/^\s*#{1,6}\s+/, "").replace(/^\s*[*-]\s+/, "• "));
+      body.append(paragraph);
+    }
+  }
+  return body;
+}
 function paintTutor() {
   const session = tutorHistories.get(tutorQuestion);
   if (!session) return;
@@ -216,8 +243,7 @@ function paintTutor() {
     bubble.className = "chat-message " + (message.role === "user" ? "chat-user" : "chat-model");
     const label = document.createElement("b");
     label.textContent = message.role === "user" ? "You" : "Gemini";
-    const content = document.createElement("p");
-    content.textContent = message.text;
+    const content = renderTutorText(message.text);
     bubble.append(label, content);
     log.append(bubble);
   }

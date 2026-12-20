@@ -53,6 +53,9 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .chat-message { border: 1px solid #383838; border-radius: 10px; padding: 12px; max-width: 95%; color: #eee; font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
 .chat-message b { font-size: 11px; color: #bbb; }
 .chat-message p { white-space: pre-wrap; margin: 4px 0 0; }
+.chat-message h4 { margin: 12px 0 4px; font-size: 15px; }
+.chat-message pre { overflow-x: auto; white-space: pre-wrap; background: #101010; padding: 8px; border-radius: 6px; }
+.chat-message strong { color: #fff; }
 .chat-user { align-self: flex-end; background: #29171a; border-color: #71323a; }
 .chat-model { align-self: flex-start; background: #191919; }
 .gemini-state { color: #ffb4ba; font-size: 13px; }
