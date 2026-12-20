@@ -147,6 +147,8 @@ function renderQuestion(result = null) {
       <strong>${esc((statusInfo[result.status] || statusInfo.review)[1])}</strong>
       ${result.loading ? "<p>Loading saved feedback…</p>" : ""}
       ${result.display_answer ? `<p>Correct answer: <b>${esc(result.display_answer)}</b></p>` : ""}
+      ${result.suggested_answer ? `<p>AI suggested answer (unverified): <b>${esc(result.suggested_answer)}</b></p>` : ""}
+      ${result.suggested_explanation ? `<p>${esc(result.suggested_explanation)}</p>` : ""}
       ${result.feedback ? `<p>${esc(result.feedback)}</p>` : ""}
       ${result.explanation ? `<p>${esc(result.explanation)}</p>` : ""}
       ${result.restoreError ? `<p>${esc(result.restoreError)}</p><button type="button" class="quiet-button" id="retry-restore">Retry feedback</button>` : ""}

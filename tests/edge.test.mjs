@@ -38,7 +38,7 @@ async function setup({ type = "MCQ", key = {answer:1, numeric_tolerance:0}, gemi
   const makeClient = opts => createGeminiClient({...opts,fetchImpl:async () => {
     calls++;
     if(geminiFailure) throw new Error("offline");
-    return Response.json({candidates:[{content:{parts:[{text:'{"status":"correct","feedback":"Equivalent meaning."}' }]}}]});
+    return Response.json({candidates:[{content:{parts:[{text: calls && !key ? '{"answer":"B. 4","explanation":"Two plus two is four."}' : '{"status":"correct","feedback":"Equivalent meaning."}' }]}}]});
   }});
   runInNewContext(source, { ...validation, GeminiError, createGeminiClient:makeClient, createClient:()=>admin,
     Deno:{env:{get:getEnv},serve:fn=>{handler=fn}}, Response, Request, AbortSignal, console });
@@ -72,6 +72,11 @@ test("text evaluation and missing keys preserve review status", async () => {
   const unavailable = await setup({type:"TEXT",key:{answer:"4"},geminiFailure:true});
   assert.equal((await unavailable.send(submission)).body.status,"review");
   const missing = await setup({key:null});
-  assert.equal((await missing.send({...submission,selected_answer:0})).body.status,"review");
-  assert.equal(missing.calls(),0);
+  const suggested = await missing.send({...submission,selected_answer:0});
+  assert.equal(suggested.body.status,"review");
+  assert.equal(suggested.body.suggested_answer,"B. 4");
+  assert.equal((await missing.send({action:"restore",question_id:"q1"})).body.suggested_explanation,"Two plus two is four.");
+  assert.equal(missing.calls(),1);
+  const offline = await setup({key:null,geminiFailure:true});
+  assert.equal((await offline.send({...submission,selected_answer:0})).body.status,"review");
 });

@@ -36,3 +36,10 @@ end;
 $$;
 revoke all on function public.g8_record_attempt(uuid,text,jsonb,boolean) from public, anon, authenticated;
 grant execute on function public.g8_record_attempt(uuid,text,jsonb,boolean) to service_role;
+
+-- Independently checked example. Never overwrite an existing answer key.
+insert into private.question_answers(question_id,answer,display_answer,explanation)
+select id,'1'::jsonb,'B. antagonist','A protagonist is the main character. An antagonist opposes the protagonist, so antagonist is the opposite here.'
+from public.questions where id='cs-2026-1-p01-01'
+  and question ilike '%antonym of the word protagonist%' and options->>1='antagonist'
+on conflict (question_id) do nothing;

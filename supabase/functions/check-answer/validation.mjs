@@ -58,7 +58,8 @@ export function displayAnswer(type, key) {
 export function readProgress(row) {
   const value = row?.selected_answer;
   if (value && typeof value === "object" && !Array.isArray(value) && value.g8_version === 1) {
-    return { answer: value.answer, status: value.status, feedback: value.feedback || "" };
+    return { answer: value.answer, status: value.status, feedback: value.feedback || "",
+      suggested_answer: value.suggested_answer || "", suggested_explanation: value.suggested_explanation || "" };
   }
   return { answer: value, status: row?.is_correct ? "correct" : "incorrect", feedback: "" };
 }

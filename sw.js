@@ -1,4 +1,4 @@
-const CACHE = "g8-shell-v11";
+const CACHE = "g8-shell-v12";
 const FILES = ["./", "./index.html", "./styles.css", "./practice.css", "./app.js", "./practice.js",
   "./supabase-config.js", "./manifest.webmanifest", "./assets/g8-mark.svg"];
 self.addEventListener("install", event => {
