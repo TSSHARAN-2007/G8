@@ -5,6 +5,7 @@
   <meta name="theme-color" content="#090909"><meta name="description" content="G8 GATE PYQ practice.">
   <link rel="icon" type="image/svg+xml" href="assets/g8-mark.svg"><link rel="apple-touch-icon" href="assets/g8-mark.svg"><link rel="manifest" href="manifest.webmanifest">
   <title>G8 — GATE practice</title><link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="practice.css">
 </head>
 <body>
   <div class="app-shell">
@@ -28,12 +29,31 @@
       <section id="practice-view" class="view" hidden>
         <div class="page-heading"><div><div class="eyebrow">YOUR QUESTION DECK</div><h1>Practice <span class="gradient">your way.</span></h1><p>Pick a subject and topic. Then take it one question at a time.</p></div><button class="quiet-button" id="import-bank">↑ <span>Import bank</span></button></div>
         <div class="filter-bar"><label><span>SUBJECT</span><select id="subject-filter"><option value="all">All subjects</option></select></label><label><span>TOPIC</span><select id="topic-filter"><option value="all">All topics</option></select></label><label><span>YEAR</span><select id="year-filter"><option value="all">All years</option></select></label><button class="clear-button" id="clear-filters">Clear filters</button></div>
-        <div class="quiz-layout"><article class="question-card" id="question-card"><div class="empty-state"><div class="empty-icon">/</div><div class="eyebrow">A FRESH START</div><h2>Your deck is waiting.</h2><p>Once your question bank is imported, your filtered GATE questions will show up here.</p><button class="primary-button" id="empty-import">Import question bank <span>↑</span></button></div></article><aside class="session-card"><div class="eyebrow">YOUR SESSION</div><div class="session-number"><strong id="session-current">—</strong><span> / </span><span id="session-total">0</span></div><div class="progress-track"><i id="session-progress"></i></div><p>Answer at your own pace.<br>Your progress saves on this device.</p><div class="session-rule"></div><div class="session-tip"><span>/</span><span><b>Make it stick</b><small>Try recalling the idea before you check.</small></span></div></aside></div>
+        <div id="practice-stats" class="practice-stats" aria-label="Question progress"></div>
+        <section id="question-overview" class="question-overview" aria-label="Question overview">
+          <div class="overview-tools"><label>Search questions<input id="question-search" type="search" placeholder="Search question text"></label><label>Status<select id="status-filter"><option value="all">All statuses</option><option value="not_attempted">Not Attempted</option><option value="attempted">Attempted</option><option value="correct">Correct</option><option value="incorrect">Incorrect</option><option value="review">Review Required</option></select></label></div>
+          <div class="overview-heading" aria-hidden="true"><span>QUESTION</span><span>TYPE</span><span>DIFFICULTY</span><span>STATUS</span></div>
+          <div id="question-list"></div>
+          <div class="overview-pagination"><button type="button" class="quiet-button" id="page-prev">Previous page</button><span id="page-label" aria-live="polite"></span><button type="button" class="quiet-button" id="page-next">Next page</button></div>
+        </section>
+        <section id="question-solver" hidden>
+          <button class="quiet-button back-overview" id="back-overview" type="button">← Question overview</button>
+          <div class="quiz-layout"><article class="question-card" id="question-card"></article><aside class="session-card"><div class="eyebrow">YOUR SESSION</div><div class="session-number">Question <strong id="session-current">—</strong><span> of </span><span id="session-total">0</span></div><div class="progress-track"><i id="session-progress"></i></div><p>Submitted answers are saved to your account.</p></aside></div>
+        </section>
       </section>
       <section id="progress-view" class="view" hidden><div class="page-heading"><div><div class="eyebrow">YOUR JOURNEY</div><h1>Look how far <span class="gradient">you’ve come.</span></h1><p>Every checked answer is a little bit of progress.</p></div></div><div class="progress-overview"><div><span>QUESTIONS CHECKED</span><strong id="progress-answered">0</strong></div><div><span>CORRECT</span><strong id="progress-correct">0</strong></div><div><span>ACCURACY</span><strong id="progress-accuracy">—%</strong></div></div><div class="section-heading compact"><div><div class="eyebrow">BY SUBJECT</div><h2>Your activity</h2></div></div><div id="subject-progress" class="progress-list"></div><button class="quiet-button reset-button" id="reset-progress">Reset this device’s progress</button></section>
       <footer class="footer"><span>Made for the long game <b>/</b></span><span>G8 · GATE PYQs</span></footer>
     </main>
   </div>
+  <nav class="mobile-nav" aria-label="Main navigation"><button class="nav-item active" data-view="home">Home</button><button class="nav-item" data-view="practice">Practice</button><button class="nav-item" data-view="progress">Progress</button><button class="nav-item" id="mobile-signout" type="button">Sign out</button></nav>
+  <dialog id="gemini-dialog" class="gemini-dialog" aria-labelledby="gemini-title">
+    <div class="gemini-panel"><header><div><div class="eyebrow">G8 TUTOR</div><h2 id="gemini-title">Explore with Gemini AI</h2></div><button class="quiet-button" id="close-gemini" type="button" aria-label="Close Gemini chat">✕</button></header>
+      <div id="gemini-messages" class="gemini-messages" role="log" aria-live="polite" aria-label="Gemini conversation"></div>
+      <div id="gemini-state" class="gemini-state" role="status"></div><button id="gemini-retry" class="quiet-button" type="button" hidden>Retry</button>
+      <div class="gemini-suggestions"><button type="button" data-prompt="Explain this in simpler terms.">Simpler</button><button type="button" data-prompt="Explain this at a more advanced level.">Advanced</button><button type="button" data-prompt="Give me a real-world example.">Example</button></div>
+      <form id="gemini-form"><label for="gemini-input">Ask a follow-up</label><div><input id="gemini-input" maxlength="2000" placeholder="Ask about this question…" required><button class="primary-button" type="submit" id="gemini-send">Send</button></div></form>
+    </div>
+  </dialog>
   <input type="file" id="bank-file" accept=".json,application/json" hidden>
   <dialog id="login-dialog" class="auth-dialog"><div class="login-card">
     <img src="assets/g8-mark.svg" alt="G8"><div class="eyebrow">YOUR PRIVATE STUDY SPACE</div>
@@ -58,5 +78,5 @@
     <small class="auth-message" id="login-message" aria-live="polite">Only the three approved G8 accounts can join.</small>
   </div></dialog>
   <div id="toast" class="toast" role="status"></div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script><script src="supabase-config.js"></script><script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script><script src="supabase-config.js"></script><script src="practice.js"></script><script src="app.js"></script>
 </body></html>
